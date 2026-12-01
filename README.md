@@ -76,7 +76,7 @@ FINAL_DIELECTRIC_FILE = "dielectric_imag.dat"
 
 ## 智能运行
 
-默认运行就是智能模式，不需要区分“新算”和“续算”：
+默认运行就是智能模式：
 
 ```bash
 module load python/3.8.3
@@ -161,7 +161,6 @@ ps -fp $(cat <BASE_DIR>/logs/pwmat_parallel.pid)
 推荐使用 `watch`：
 
 ```bash
-module load python/3.8.3
 watch -n 5 -d \
   'python pwmat_dielectric_parallel.py --show-status'
 ```
@@ -332,4 +331,4 @@ cat <BASE_DIR>/logs/pwmat_parallel.pid
 
 ### 后台程序登出后消失
 
-正常 `--daemon` 会产生无控制终端的后台进程。如果 MCloud 在登出时清理整个用户会话/cgroup，则需要由 Slurm 作业托管调度程序。
+正常 `--daemon` 会产生无控制终端的后台进程。如果 MCloud 在登出时清理整个用户会话/cgroup，则需要由 Slurm 作业托管调度程序，功能尚未实现。
